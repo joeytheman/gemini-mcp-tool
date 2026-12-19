@@ -48,15 +48,14 @@ It's how you reference files for analysis:
 Yes! Gemini's large context window allows analyzing entire codebases.
 
 ### Which model should I use?
-- **Coding, complex analysis, and brainstorming**: Gemini 4 Carbon (High) *(default for `ask-gemini` and `brainstorm`)*
-- **Other Carbon reasoning tiers**: Gemini 4 Carbon (Low) or Gemini 4 Carbon (Medium)
-- **Gemini 4 Argon**: Gemini 4 Argon (Low), (Medium) or (High)
-- **Live UI passes and screen reviews**: Gemini 3.8 Flash (Medium) *(default for `live-pass` and `screen-review`)*
-- **Daily work**: Gemini 3.8 Flash (Medium)
-- **Quick tasks**: Gemini 3.8 Flash (Low)
-- **Explicit alternatives**: Gemini 3.8 Flash (High), or `Gemini 3.1 Pro (Low)` / `Gemini 3.1 Pro (High)` when your account lists them
+- **Coding, code review, and brainstorming**: `gemini-4-neon-high` *(default for `ask-gemini` and `brainstorm`)*
+- **Deepest analysis**: `gemini-4-carbon-high`
+- **Live UI passes and screen reviews**: `gemini-helium-medium` *(default for `live-pass` and `screen-review`)*
+- **Daily work**: `gemini-helium-medium`
+- **Quick tasks**: `gemini-helium-low`
+- **When Helium isn't listed yet**: `gemini-4-hydrogen-medium`
 
-Run `agy models` to confirm availability. Carbon currently requires Google AI Ultra or Enterprise access in Antigravity (Argon is also on Google AI Pro); see [model availability](https://antigravity.google/docs/models/). If it is missing, update Antigravity CLI and check your account's access, or explicitly select an available model such as `model: "Gemini 4 Argon (High)"` or `model: "Gemini 3.8 Flash (High)"`. The MCP server does not automatically fall back.
+Run `agy models` to confirm availability, and pass the ID from its first column. Neon and Carbon currently require a paid Google AI Pro, Google AI Ultra or Enterprise account in Antigravity; see [model availability](https://antigravity.google/docs/models/). On a free plan, pass `model: "gemini-helium-high"` to `ask-gemini` and `brainstorm`. The MCP server does not automatically fall back.
 
 ## Features
 
@@ -70,7 +69,7 @@ No, it requires internet access through Antigravity CLI.
 
 ### Why is it slow?
 - Large files take time to process
-- Try `Gemini 3.8 Flash (Low)` for speed
+- Try `gemini-helium-low` for speed
 - Check your internet connection
 
 ### Can I use my own models?

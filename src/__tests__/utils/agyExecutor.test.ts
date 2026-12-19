@@ -79,7 +79,7 @@ describe('executeAgyCLI', () => {
     it('should use agy with the default Gemini model and print mode', async () => {
       await executeAgyCLI('test', {});
 
-      expect(MODELS.DEFAULT).toBe('Gemini 4 Carbon (High)');
+      expect(MODELS.DEFAULT).toBe('gemini-4-neon-high');
       expect(mockExecuteCommand).toHaveBeenCalledWith(
         CLI.COMMANDS.AGY,
         [CLI.FLAGS.MODEL, MODELS.DEFAULT, CLI.FLAGS.OUTPUT_FORMAT, 'json', CLI.FLAGS.PRINT, 'test'],
@@ -90,15 +90,9 @@ describe('executeAgyCLI', () => {
     });
 
     it.each([
-      'Gemini 4 Carbon (Low)',
-      'Gemini 4 Carbon (Medium)',
-      'Gemini 4 Carbon (High)',
-      'Gemini 4 Argon (Low)',
-      'Gemini 4 Argon (Medium)',
-      'Gemini 4 Argon (High)',
-      'Gemini 3.8 Flash (Medium)',
-      'gemini-4-carbon-medium',
-      'gemini-4-argon-medium',
+      'gemini-4-neon-xhigh',
+      'gemini-4-neon',
+      'Gemini Neon (High)',
     ])('should pass the explicit model %s unchanged', async (model) => {
       await executeAgyCLI('test', { model });
 
@@ -239,10 +233,10 @@ describe('executeAgyCLI', () => {
 
   describe('no fallback behavior', () => {
     it('should surface an unavailable default model without retrying', async () => {
-      mockExecuteCommand.mockRejectedValueOnce(new Error('invalid model selection: Gemini 4 Carbon (High)'));
+      mockExecuteCommand.mockRejectedValueOnce(new Error('invalid model selection: gemini-4-neon-high'));
 
       await expect(executeAgyCLI('test', {}))
-        .rejects.toThrow('invalid model selection: Gemini 4 Carbon (High)');
+        .rejects.toThrow('invalid model selection: gemini-4-neon-high');
 
       expect(mockExecuteCommand).toHaveBeenCalledTimes(1);
     });
@@ -615,12 +609,12 @@ describe('executeAgyCLI json mode', () => {
   it('throws the envelope error text on status ERROR', async () => {
     mockExecuteCommand.mockResolvedValue(envelopeLine({
       status: 'ERROR',
-      error: '--effort is not supported for model "Gemini 3.8 Flash (High)"',
+      error: '--model gemini-4-neon-high conflicts with --effort=low',
       response: '',
     }));
 
     await expect(executeAgyCLI('test', { outputFormat: 'json' }))
-      .rejects.toThrow('--effort is not supported for model "Gemini 3.8 Flash (High)"');
+      .rejects.toThrow('--model gemini-4-neon-high conflicts with --effort=low');
   });
 
   it('throws AGY_JSON_PARSE for empty stdout', async () => {
@@ -745,11 +739,10 @@ describe('option validation', () => {
   });
 
   it('passes --effort through untouched', async () => {
-    await executeAgyCLI('test', { effort: 'medium' });
+    await executeAgyCLI('test', { model: 'gemini-4-neon', effort: 'xhigh' });
 
     const args = mockExecuteCommand.mock.calls[0][1];
-    expect(args).toContain(CLI.FLAGS.EFFORT);
-    expect(args).toContain('medium');
+    expect(args.slice(0, 4)).toEqual([CLI.FLAGS.MODEL, 'gemini-4-neon', CLI.FLAGS.EFFORT, 'xhigh']);
   });
 
   it('asks agy for its JSON envelope when the caller wants text', async () => {
@@ -815,11 +808,11 @@ describe('executeAgyJson', () => {
     expect(envelope.structured_output).toEqual({ ok: true });
   });
 
-  it('uses Carbon High when the model is omitted in json mode', async () => {
+  it('uses the default model when the model is omitted in json mode', async () => {
     await executeAgyJson('test', {});
 
     const args = mockExecuteCommand.mock.calls[0][1];
-    expect(args.slice(0, 2)).toEqual([CLI.FLAGS.MODEL, 'Gemini 4 Carbon (High)']);
+    expect(args.slice(0, 2)).toEqual([CLI.FLAGS.MODEL, 'gemini-4-neon-high']);
     expect(args).toContain(CLI.FLAGS.OUTPUT_FORMAT);
   });
 });

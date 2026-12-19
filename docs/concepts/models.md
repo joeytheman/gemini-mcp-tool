@@ -6,83 +6,64 @@ Choose the right Gemini model for your task.
 
 The MCP server asks Gemini through Antigravity CLI (`agy`). Defaults depend on the tool:
 
-| Tools | Default Model |
-|-------|---------------|
-| `ask-gemini`, `brainstorm` | Gemini 4 Carbon (High) |
-| `live-pass`, `screen-review` | Gemini 3.8 Flash (Medium) |
+| Tools | Default Model | ID |
+|-------|---------------|----|
+| `ask-gemini`, `brainstorm` | Gemini Neon (High) | `gemini-4-neon-high` |
+| `live-pass`, `screen-review` | Gemini Helium (Medium) | `gemini-helium-medium` |
 
-### Gemini 4 Carbon (High)
-- **Best for**: Coding, code review, architecture feedback, security audits, complex analysis, and brainstorming
-- **Use when**: You want the High reasoning tier in the Gemini 4 Carbon family
+Four families are available (IDs checked with agy 1.6.0). Pick a tier by its suffix:
 
-Other verified `agy models` tiers (checked with agy 1.5.5):
+| Family | IDs | Antigravity plans | Best for |
+|--------|-----|-------------------|----------|
+| Neon | `gemini-4-neon-{low,medium,high,xhigh}` | paid Google AI Pro, Google AI Ultra, Enterprise | Coding, code review, analysis and brainstorming |
+| Carbon | `gemini-4-carbon-{low,medium,high}` | paid Google AI Pro, Google AI Ultra, Enterprise | The hardest architecture, security and long-horizon questions |
+| Helium | `gemini-helium-{low,medium,high,xhigh}` | all | UI passes, everyday work and quick tasks |
+| Hydrogen | `gemini-4-hydrogen-{low,medium,high,xhigh}` | all | Everyday work when Helium isn't listed yet |
 
-- **Gemini 4 Carbon (Medium)**: Carbon with a Medium reasoning budget
-- **Gemini 4 Carbon (Low)**: Carbon with its lowest reasoning budget
-- **Gemini 4 Argon (High)**: the previous default; explicit alternative when Carbon is unavailable
-- **Gemini 4 Argon (Medium)**: Argon with a Medium reasoning budget
-- **Gemini 4 Argon (Low)**: Argon with its lowest reasoning budget
-- **Gemini 3.8 Flash (High)**: explicit Flash alternative for coding and complex analysis
-- **Gemini 3.8 Flash (Medium)**: default for live UI passes and screen reviews; also an option for general work
-- **Gemini 3.8 Flash (Low)**: lowest reasoning budget for quick, focused tasks
+Google lists Gemini Argon, 3.8 Flash and 3.1 Pro for Enterprise accounts only.
 
-Some accounts also expose **Gemini 3.1 Pro (Low)** and **Gemini 3.1 Pro (High)**. Select them only when listed by `agy models`.
+Availability depends on your Antigravity CLI version and account, so run `agy models` before selecting a model; see Google's [model availability](https://antigravity.google/docs/models/). The MCP server does not automatically fall back.
 
-Model availability depends on your Antigravity CLI version and account. Run `agy models` before selecting a model. Google currently lists Carbon access in Antigravity for **Google AI Ultra and Enterprise** accounts (Argon is also on Google AI Pro); see [model availability](https://antigravity.google/docs/models/). If Carbon is missing, update Antigravity CLI and check your account's access, or explicitly choose another available model such as `Gemini 4 Argon (High)` or `Gemini 3.8 Flash (High)`. The MCP server does not automatically fall back.
-
-See Google's [Gemini 4 Carbon announcement](https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity), [Gemini 4 Argon developer guide](https://ai.google.dev/gemini-api/docs/latest-model) and [Gemini 3.8 Flash model documentation](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) for model capabilities.
+See Google's announcements for [Gemini Neon](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/), [Gemini Carbon](https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity/), [Gemini Helium](https://antigravity.google/blog/gemini-helium-in-google-antigravity/) and [Gemini Hydrogen](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/).
 
 ## Setting Models
 
-You can ask in natural language (e.g. "...using gemini flash"), or pass the exact Antigravity model name in the `model` argument.
+You can ask in natural language (e.g. "...using gemini helium"), or pass the exact model ID in the `model` argument.
+
+### Use IDs, Not Labels
+
+`agy models` prints an ID and a label on each line. Pass the ID. Google changes labels without notice: "Gemini 4 Carbon (High)" became "Gemini Carbon (High)", and agy stopped accepting the old label, while `gemini-4-carbon-high` kept working.
 
 ### Per Request
 ```
-/ask-gemini prompt:@file.js review this architecture model:"Gemini 4 Carbon (Medium)"
-/ask-gemini prompt:@file.js review this architecture model:"Gemini 4 Argon (High)"
-/ask-gemini prompt:@file.js quick review model:"Gemini 3.8 Flash (Low)"
+/ask-gemini prompt:@file.js review this architecture model:"gemini-4-carbon-high"
+/ask-gemini prompt:@file.js review this implementation model:"gemini-4-neon-xhigh"
+/ask-gemini prompt:@file.js quick review model:"gemini-helium-low"
 ```
 
-### When Carbon Is Unavailable
+### When a Default Is Unavailable
 
-Choose a model that appears in `agy models`, for example:
+On a free plan, or when `agy models` does not list the default, choose an ID it does list:
 
 ```
-/ask-gemini prompt:@file.js review this implementation model:"Gemini 4 Argon (High)"
-/brainstorm prompt:Suggest ways to simplify this architecture model:"Gemini 3.8 Flash (High)"
+/ask-gemini prompt:@file.js review this implementation model:"gemini-helium-high"
+/brainstorm prompt:Suggest ways to simplify this architecture model:"gemini-4-hydrogen-high"
 ```
 
-Tiered names already encode reasoning effort. Choose the desired tier in `model` rather than adding a separate `effort` value.
+### Reasoning Effort
 
-## Model Comparison
+The tier in an ID is its reasoning effort, so choose the tier in `model` rather than adding a separate `effort` value. `effort` only works with a bare ID, such as `model:"gemini-4-neon" effort:"xhigh"`; agy rejects it for a tiered ID. Prefer a tiered ID, because Google can change the tier a bare ID resolves to.
 
-| Model | Reasoning Tier | Best Use Case |
-|-------|----------------|---------------|
-| Gemini 4 Carbon (Low) | Low | Carbon with the lowest reasoning budget |
-| Gemini 4 Carbon (Medium) | Medium | Carbon with a balanced reasoning budget |
-| Gemini 4 Carbon (High) | High | default for analysis and brainstorming |
-| Gemini 4 Argon (Low) | Low | Argon with the lowest reasoning budget |
-| Gemini 4 Argon (Medium) | Medium | Argon with a balanced reasoning budget |
-| Gemini 4 Argon (High) | High | previous default; explicit alternative to Carbon |
-| Gemini 3.8 Flash (Low) | Low | quick, specific tasks |
-| Gemini 3.8 Flash (Medium) | Medium | default for live UI passes and screen reviews; general work |
-| Gemini 3.8 Flash (High) | High | explicit Flash alternative for coding and complex analysis |
-| Gemini 3.1 Pro (Low) | Low | explicitly selected Pro-family tasks, when available |
-| Gemini 3.1 Pro (High) | High | explicitly selected Pro-family tasks, when available |
+## Saving Quota
 
-## Cost Optimization
-
-1. **Choose a Flash tier explicitly** when you prefer it or Carbon is unavailable
-2. **Use Gemini 3.8 Flash (Medium)** for balanced general work
-3. **Use Gemini 3.8 Flash (Low)** for quick feedback
-4. **Choose a Carbon or Argon tier explicitly** to adjust its reasoning budget
+Gemini models share one weekly Antigravity quota, and each call uses it in proportion to its token cost. `agy usage` shows what is left. Helium and lower tiers make it last longer.
 
 ## Recommendations
 
-- **Code Review**: Gemini 4 Carbon (High)
-- **Architecture Analysis**: Gemini 4 Carbon (High)
-- **Brainstorming**: Gemini 4 Carbon (High)
-- **Live UI Passes and Screen Reviews**: Gemini 3.8 Flash (Medium)
-- **Quick Fixes**: Gemini 3.8 Flash (Low)
-- **Documentation**: Gemini 3.8 Flash (Medium)
-- **Security Audit**: Gemini 4 Carbon (High)
+- **Code Review**: `gemini-4-neon-high`
+- **Brainstorming**: `gemini-4-neon-high`
+- **Architecture Analysis**: `gemini-4-neon-high`, or `gemini-4-carbon-high` for the hardest questions
+- **Security Audit**: `gemini-4-carbon-high`
+- **Live UI Passes and Screen Reviews**: `gemini-helium-medium`
+- **Documentation**: `gemini-helium-medium`
+- **Quick Fixes**: `gemini-helium-low`

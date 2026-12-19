@@ -16,9 +16,11 @@ agy install
 agy models
 ```
 
-`ask-gemini` and `brainstorm` default to `Gemini 4 Carbon (High)` (verified with agy 1.5.5). Google currently lists Carbon access in Antigravity for Google AI Ultra and Enterprise accounts (Argon is also on Google AI Pro); see [model availability](https://antigravity.google/docs/models/). If Carbon is absent from `agy models`, update Antigravity CLI and check your account's access, or explicitly pass an available model such as `model: "Gemini 4 Argon (High)"` or `model: "Gemini 3.8 Flash (High)"`. The MCP server does not automatically fall back.
+`ask-gemini` and `brainstorm` default to `gemini-4-neon-high` (checked with agy 1.6.0). Google currently lists Neon and Carbon in Antigravity for paid Google AI Pro, Google AI Ultra and Enterprise accounts; see [model availability](https://antigravity.google/docs/models/). On a free plan, pass `model: "gemini-helium-high"` instead.
 
-`live-pass` and `screen-review` continue to default to `Gemini 3.8 Flash (Medium)`.
+`live-pass` and `screen-review` default to `gemini-helium-medium`, which Google lists for every plan. If `agy models` does not show Helium yet, pass `model: "gemini-4-hydrogen-medium"`.
+
+Pass the ID from the first column of `agy models`, not the label, because Google renames labels. The MCP server does not automatically fall back.
 
 ## Web live pass setup
 

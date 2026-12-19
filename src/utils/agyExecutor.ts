@@ -131,10 +131,12 @@ function validateAgyOptions(opts: AgyCLIOptions): void {
     throw new Error(ERROR_MESSAGES.JSON_SCHEMA_REQUIRES_JSON);
   }
 
-  // Passthrough only: agy rejects --effort for tiered Gemini names and that
+  // Passthrough only: agy rejects --effort for tiered Gemini IDs and that
   // error is surfaced verbatim. We only guard the shape.
   if (opts.effort && !(CLI.DEFAULTS.EFFORT_LEVELS as readonly string[]).includes(opts.effort)) {
-    throw new Error(`${ERROR_MESSAGES.INVALID_EFFORT} Received '${opts.effort}'.`);
+    throw new Error(
+      `${ERROR_MESSAGES.INVALID_EFFORT} ${CLI.DEFAULTS.EFFORT_LEVELS.join(', ')}. Received '${opts.effort}'.`
+    );
   }
 
   if (opts.changeMode && isJsonMode(opts)) {

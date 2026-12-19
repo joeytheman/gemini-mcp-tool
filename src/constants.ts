@@ -14,7 +14,7 @@ export const ERROR_MESSAGES = {
   UNSAFE_ROOT_YOLO: "Refusing to run agy with yolo (`--dangerously-skip-permissions`) when workingDirectory is a filesystem root. Set workingDirectory to a specific project directory.",
   UNSUPPORTED_OUTPUT_FORMAT: "outputFormat must be 'text' or 'json'. Antigravity CLI has no stream-json mode.",
   JSON_SCHEMA_REQUIRES_JSON: "jsonSchema requires outputFormat: 'json'.",
-  INVALID_EFFORT: "effort must be one of: low, medium, high.",
+  INVALID_EFFORT: "effort must be one of:",
   AGY_JSON_PARSE: "Could not parse the Antigravity CLI JSON envelope",
   AGY_STATUS_ERROR: "Antigravity CLI returned status ERROR",
   AGY_DENIED_ACTIONS: "Antigravity CLI produced no response because it denied required actions. Retry with `yolo: true`, or allow the actions in the Antigravity `permissions.allow` settings. Denied",
@@ -73,15 +73,17 @@ export const STATUS_MESSAGES = {
   PROCESSING_COMPLETE: "✅ Analysis completed successfully",
 } as const;
 
-// Models. The tier in an Antigravity model name IS its reasoning effort, which
-// is why `--effort` is rejected for these names.
+// Models. Pin tiered IDs, never display labels: on 2026-12-18 Google renamed
+// "Gemini 4 Carbon (High)" to "Gemini Carbon (High)" and agy stopped resolving
+// the old label, while the IDs kept working. The tier in the ID IS the reasoning
+// effort, which is why agy rejects `--effort` for these IDs.
 export const MODELS = {
-  DEFAULT: "Gemini 4 Carbon (High)",
-  MEDIUM: "Gemini 3.8 Flash (Medium)",
+  DEFAULT: "gemini-4-neon-high",
+  MEDIUM: "gemini-helium-medium",
 } as const;
 
 export const MODEL_CHOICE_DESCRIPTION =
-  "Optional Antigravity model name. Verified options: 'Gemini 4 Carbon (Low)', 'Gemini 4 Carbon (Medium)', 'Gemini 4 Carbon (High)', 'Gemini 4 Argon (Low)', 'Gemini 4 Argon (Medium)', 'Gemini 4 Argon (High)', 'Gemini 3.8 Flash (Low)', 'Gemini 3.8 Flash (Medium)', and 'Gemini 3.8 Flash (High)'. Availability depends on your CLI version and account; check `agy models`. Some accounts also expose 'Gemini 3.1 Pro (Low)' and 'Gemini 3.1 Pro (High)'. The tier in the name is the reasoning effort.";
+  "Optional Antigravity model ID, not a display label (Google renames labels). Verified options: 'gemini-4-neon-low', 'gemini-4-neon-medium', 'gemini-4-neon-high', 'gemini-4-neon-xhigh', 'gemini-4-carbon-low', 'gemini-4-carbon-medium', 'gemini-4-carbon-high', 'gemini-helium-low', 'gemini-helium-medium', 'gemini-helium-high', 'gemini-helium-xhigh', 'gemini-4-hydrogen-low', 'gemini-4-hydrogen-medium', 'gemini-4-hydrogen-high', and 'gemini-4-hydrogen-xhigh'. Availability depends on your CLI version and account; check `agy models`. The tier in the ID is the reasoning effort.";
 
 // Live UI pass / screen review
 export const LIVE_PASS = {
@@ -172,7 +174,8 @@ export const CLI = {
     RESUME_CONTINUE: "continue",
     OUTPUT_FORMAT_TEXT: "text",
     OUTPUT_FORMAT_JSON: "json",
-    EFFORT_LEVELS: ["low", "medium", "high"],
+    // agy --help also lists none and max, but every Gemini family rejects them.
+    EFFORT_LEVELS: ["low", "medium", "high", "xhigh"],
   },
 } as const;
 
@@ -192,7 +195,7 @@ export interface ToolArguments {
   approvalMode?: string; // Legacy approval mode; only yolo maps to agy
   outputFormat?: string; // agy --output-format: text (default) or json
   jsonSchema?: string; // agy --json-schema: inline JSON schema for structured_output
-  effort?: string; // agy --effort; rejected by agy for tiered Gemini model names
+  effort?: string; // agy --effort; rejected by agy for tiered Gemini model IDs
   conversationId?: string; // agy --conversation <id>; wins over resume
   includeDirectories?: string | string[]; // Additional directories to include
   debug?: boolean | string; // Unsupported legacy Gemini CLI option
