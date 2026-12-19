@@ -50,15 +50,14 @@ Include configuration with implementation:
 ## Token Management
 
 ### Gemini Model Selection
-- **Coding, complex analysis, and brainstorming (default)**: Use `Gemini 4 Carbon (High)` for `ask-gemini` and `brainstorm`
-- **Other Carbon reasoning tiers**: Choose `Gemini 4 Carbon (Low)` or `Gemini 4 Carbon (Medium)` explicitly
-- **Gemini 4 Argon**: Choose `Gemini 4 Argon (Low)`, `(Medium)` or `(High)` explicitly
-- **Live UI passes and screen reviews (default)**: Keep `Gemini 3.8 Flash (Medium)` for `live-pass` and `screen-review`
-- **Balanced general work**: Use `Gemini 3.8 Flash (Medium)`
-- **Quick tasks**: Use `Gemini 3.8 Flash (Low)`
-- **Explicit alternatives**: Use `Gemini 4 Argon (High)` or `Gemini 3.8 Flash (High)` when Carbon is unavailable, or a Pro tier when listed by `agy models`
+- **Coding, code review, and brainstorming (default)**: Use `gemini-4-neon-high` for `ask-gemini` and `brainstorm`
+- **Deepest analysis**: Choose `gemini-4-carbon-high` explicitly for hard architecture or security questions
+- **Live UI passes and screen reviews (default)**: Keep `gemini-helium-medium` for `live-pass` and `screen-review`
+- **Balanced general work**: Use `gemini-helium-medium`
+- **Quick tasks**: Use `gemini-helium-low`
+- **When Helium isn't listed yet**: Use `gemini-4-hydrogen-medium`
 
-Model availability depends on your CLI version and account. Carbon currently requires Google AI Ultra or Enterprise access in Antigravity (Argon is also on Google AI Pro); see [model availability](https://antigravity.google/docs/models/). Check `agy models` and pass an available model explicitly; the server does not automatically fall back.
+Model availability depends on your CLI version and account. Neon and Carbon currently require a paid Google AI Pro, Google AI Ultra or Enterprise account in Antigravity; see [model availability](https://antigravity.google/docs/models/). On a free plan, pass `gemini-helium-high` to `ask-gemini` and `brainstorm`. Check `agy models` and pass an ID from its first column; the server does not automatically fall back.
 
 ### Efficient File Inclusion
 ```bash

@@ -214,12 +214,18 @@ describe('Tool Registry', () => {
 
     it('Gemini tools should advertise their own defaults and available alternatives', () => {
       const tools = getToolDefinitions();
+      const advertisedIds = [
+        'gemini-4-neon-low', 'gemini-4-neon-medium', 'gemini-4-neon-high', 'gemini-4-neon-xhigh',
+        'gemini-4-carbon-low', 'gemini-4-carbon-medium', 'gemini-4-carbon-high',
+        'gemini-helium-low', 'gemini-helium-medium', 'gemini-helium-high', 'gemini-helium-xhigh',
+        'gemini-4-hydrogen-low', 'gemini-4-hydrogen-medium', 'gemini-4-hydrogen-high', 'gemini-4-hydrogen-xhigh',
+      ];
 
       for (const [toolName, defaultModel] of [
-        ['ask-gemini', 'Gemini 4 Carbon (High)'],
-        ['brainstorm', 'Gemini 4 Carbon (High)'],
-        ['live-pass', 'Gemini 3.8 Flash (Medium)'],
-        ['screen-review', 'Gemini 3.8 Flash (Medium)'],
+        ['ask-gemini', 'gemini-4-neon-high'],
+        ['brainstorm', 'gemini-4-neon-high'],
+        ['live-pass', 'gemini-helium-medium'],
+        ['screen-review', 'gemini-helium-medium'],
       ]) {
         const tool = tools.find(t => t.name === toolName);
         const modelSchema = tool?.inputSchema.properties?.model as { description?: string; default?: string } | undefined;
@@ -229,17 +235,9 @@ describe('Tool Registry', () => {
         if (toolName === 'live-pass' || toolName === 'screen-review') {
           expect(modelSchema?.default).toBe(defaultModel);
         }
-        expect(modelSchema?.description).toContain('Gemini 4 Carbon (Low)');
-        expect(modelSchema?.description).toContain('Gemini 4 Carbon (Medium)');
-        expect(modelSchema?.description).toContain('Gemini 4 Carbon (High)');
-        expect(modelSchema?.description).toContain('Gemini 4 Argon (Low)');
-        expect(modelSchema?.description).toContain('Gemini 4 Argon (Medium)');
-        expect(modelSchema?.description).toContain('Gemini 4 Argon (High)');
-        expect(modelSchema?.description).toContain('Gemini 3.8 Flash (Low)');
-        expect(modelSchema?.description).toContain('Gemini 3.8 Flash (Medium)');
-        expect(modelSchema?.description).toContain('Gemini 3.8 Flash (High)');
-        expect(modelSchema?.description).toContain('Gemini 3.1 Pro (Low)');
-        expect(modelSchema?.description).toContain('Gemini 3.1 Pro (High)');
+        for (const id of advertisedIds) {
+          expect(modelSchema?.description).toContain(`'${id}'`);
+        }
       }
     });
 

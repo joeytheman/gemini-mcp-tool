@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [2.5.0]
+- Fixed all four Gemini tools failing when no `model` is passed. Google removed `Gemini 3.8 Flash` from non-Enterprise Antigravity plans, which broke `live-pass` and `screen-review`, and renamed the `Gemini 4 Carbon` labels, which broke `ask-gemini` and `brainstorm`.
+- Default model for `ask-gemini` and `brainstorm` changed to Gemini Neon (High), `gemini-4-neon-high`. Default model for `live-pass` and `screen-review` changed to Gemini Helium (Medium), `gemini-helium-medium`.
+- Defaults and advertised choices are now model IDs instead of display labels, because agy stops accepting a label when Google renames it. Any ID or label agy accepts can still be passed.
+- Advertised choices are now every Gemini Neon, Carbon, Helium and Hydrogen tier. Argon, 3.8 Flash and 3.1 Pro are no longer advertised; Google lists them for Enterprise accounts only. There is still no automatic fallback.
+- `effort` accepts `xhigh`. It works with a bare model ID such as `gemini-4-neon`; agy still rejects it for tiered IDs.
+- Package and MCP server versions synchronized at `2.5.0`.
+
 ## [2.4.0]
 - Default model for `ask-gemini` and `brainstorm` changed to `Gemini 4 Carbon (High)`; `live-pass` and `screen-review` continue to default to `Gemini 3.8 Flash (Medium)`.
 - Added Gemini 4 Carbon Low, Medium, and High tiers to the advertised model choices. Every Gemini 4 Argon tier remains supported as an explicit override, with no automatic fallback. Setup guidance now reflects Google's listing: Carbon in Antigravity for Google AI Ultra and Enterprise accounts, Argon also on Google AI Pro.

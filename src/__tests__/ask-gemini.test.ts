@@ -135,6 +135,10 @@ describe('ask-gemini Tool', () => {
       expect(result.conversationId).toBe('conv-abc');
     });
 
+    it('should accept xhigh effort', () => {
+      expect(askGeminiArgsSchema.parse({ prompt: 'test', effort: 'xhigh' }).effort).toBe('xhigh');
+    });
+
     it('should reject an effort level agy does not accept', () => {
       expect(() => askGeminiArgsSchema.parse({ prompt: 'test', effort: 'extreme' })).toThrow();
     });

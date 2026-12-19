@@ -96,7 +96,7 @@ claude mcp add gemini-feedback -- npx @joeytheman/gemini-mcp-tool
 
 2. **Check your internet connection**
    - Try accessing google.com in your browser
-   - Test with a simple request: `agy --model "Gemini 3.8 Flash (Medium)" --print "test"`
+   - Test with a simple request: `agy --model gemini-helium-medium --print "test"`
 
 3. **Verify firewall settings**
    - Ensure your firewall isn't blocking requests to Google APIs
@@ -113,7 +113,9 @@ claude mcp add gemini-feedback -- npx @joeytheman/gemini-mcp-tool
    agy models
    ```
 
-   `Gemini 4 Carbon (High)` must appear in `agy models` for default `ask-gemini` and `brainstorm` requests. Carbon currently requires Google AI Ultra or Enterprise access in Antigravity (Argon is also on Google AI Pro); see [model availability](https://antigravity.google/docs/models/). If it is missing, update Antigravity CLI and check your account's access, or explicitly pass an available model such as `model:"Gemini 4 Argon (High)"` or `model:"Gemini 3.8 Flash (High)"`. The MCP server does not automatically fall back. `live-pass` and `screen-review` continue to default to `Gemini 3.8 Flash (Medium)`.
+   `gemini-4-neon-high` must appear in `agy models` for default `ask-gemini` and `brainstorm` requests, and `gemini-helium-medium` for default `live-pass` and `screen-review` requests. Neon and Carbon currently require a paid Google AI Pro, Google AI Ultra or Enterprise account in Antigravity; see [model availability](https://antigravity.google/docs/models/). If a default is missing, update Antigravity CLI and check your account's access, or pass an ID that is listed, such as `model:"gemini-helium-high"` or `model:"gemini-4-hydrogen-medium"`. The MCP server does not automatically fall back.
+
+   An error such as `model Gemini 4 Carbon (High) is not recognized` means Google removed the model or renamed its label. Pass the ID from the first column of `agy models` instead of a label.
 
 </TroubleshootingModal>
 
@@ -126,9 +128,9 @@ claude mcp add gemini-feedback -- npx @joeytheman/gemini-mcp-tool
 
 1. **Large files naturally take time** - Be patient with large file analysis
 
-2. **Use a faster Gemini Flash tier**:
+2. **Use a faster Gemini Helium tier**:
    ```bash
-   /ask-gemini prompt:"quick review this change" model:"Gemini 3.8 Flash (Low)"
+   /ask-gemini prompt:"quick review this change" model:"gemini-helium-low"
    ```
 
 3. **Break up large requests into smaller chunks**:
@@ -166,7 +168,7 @@ claude mcp add gemini-feedback -- npx @joeytheman/gemini-mcp-tool
 node --version
 
 # 2. Test Antigravity CLI directly
-agy --model "Gemini 3.8 Flash (Medium)" --print "Hello"
+agy --model gemini-helium-medium --print "Hello"
 
 # 3. Reinstall if needed
 npm uninstall -g @joeytheman/gemini-mcp-tool
@@ -197,8 +199,8 @@ claude mcp list
 # "🔍 Starting analysis (may take 5-15 minutes for large codebases)"
 # "🧠 Gemini is analyzing your request..."
 
-# Use faster Flash model for large requests
-/ask-gemini prompt:@large-file.js summarize model:"Gemini 3.8 Flash (Low)"
+# Use a faster Helium tier for large requests
+/ask-gemini prompt:@large-file.js summarize model:"gemini-helium-low"
 
 # Break up large analysis into smaller chunks
 /ask-gemini prompt:@specific-function.js explain this function
@@ -216,8 +218,8 @@ claude mcp list
 
 **Solutions**:
 ```bash
-# Use Flash Low for faster, shorter responses
-/ask-gemini prompt:"your prompt" model:"Gemini 3.8 Flash (Low)"
+# Use Helium Low for faster, shorter responses
+/ask-gemini prompt:"your prompt" model:"gemini-helium-low"
 
 # Break large requests into smaller, focused chunks
 /ask-gemini prompt:@file1.js explain the main function
@@ -262,7 +264,7 @@ agy models
 **For very large codebases** (10,000+ files):
 - Consider breaking analysis into smaller chunks
 - Use more specific file patterns with `@` syntax
-- Use `Gemini 3.8 Flash (Low)` for faster processing
+- Use `gemini-helium-low` for faster processing
 ```
 
 ## Debugging
@@ -285,14 +287,13 @@ agy changelog
 
 | **Use Case** | **Recommended Model** | **Reason** |
 |--------------|----------------------|------------|
-| Complex analysis and brainstorming | `Gemini 4 Carbon (High)` | Default for `ask-gemini` and `brainstorm` |
-| Architecture review | `Gemini 4 Carbon (High)` | High reasoning budget for complex coding tasks |
-| Live UI passes and screen reviews | `Gemini 3.8 Flash (Medium)` | Default for `live-pass` and `screen-review` |
-| Quick tasks | `Gemini 3.8 Flash (Low)` | Lowest reasoning budget |
-| General work | `Gemini 3.8 Flash (Medium)` | Balanced reasoning and latency |
-| Argon alternative | `Gemini 4 Argon (High)` | Select explicitly when Carbon is unavailable |
-| Flash alternative | `Gemini 3.8 Flash (High)` | Select explicitly when neither Gemini 4 model is available |
-| Pro alternative | `Gemini 3.1 Pro (Low)` / `Gemini 3.1 Pro (High)` | Use only when listed by `agy models` |
+| Code review, analysis and brainstorming | `gemini-4-neon-high` | Default for `ask-gemini` and `brainstorm` |
+| Deepest architecture or security review | `gemini-4-carbon-high` | Google's strongest reasoning model |
+| Live UI passes and screen reviews | `gemini-helium-medium` | Default for `live-pass` and `screen-review` |
+| Quick tasks | `gemini-helium-low` | Lowest reasoning budget |
+| General work | `gemini-helium-medium` | Balanced reasoning and latency |
+| Free-plan alternative to Neon | `gemini-helium-high` | Neon and Carbon need a paid plan |
+| Helium alternative | `gemini-4-hydrogen-medium` | Use when `agy models` does not list Helium yet |
 
 ## Quick Fixes
 
@@ -310,13 +311,13 @@ agy models
 ### Test Basic Functionality
 ```bash
 # Test Antigravity CLI
-agy --model "Gemini 3.8 Flash (Medium)" --print "Hello"
+agy --model gemini-helium-medium --print "Hello"
 
 # Test MCP Tool
 /ping
 
 # Test file analysis with working model
-/ask-gemini prompt:@README.md summarize model:"Gemini 3.8 Flash (Medium)"
+/ask-gemini prompt:@README.md summarize model:"gemini-helium-medium"
 ```
 
 ## Platform-Specific Issues

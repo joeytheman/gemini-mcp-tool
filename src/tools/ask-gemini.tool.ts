@@ -32,7 +32,7 @@ export const askGeminiArgsSchema = z.object({
   approvalMode: z.enum(["default", "auto_edit", "yolo"]).optional().describe("Legacy Gemini CLI option. Only 'yolo' is supported and maps to --dangerously-skip-permissions; other values return an explicit error."),
   outputFormat: z.enum(["text", "json", "stream-json"]).optional().describe("'text' (default) returns agy's plain answer. 'json' returns agy's JSON envelope rendered as the conversation ID line, the response (or structured_output when jsonSchema is set), and a usage line. 'stream-json' is unsupported."),
   jsonSchema: z.string().optional().describe("Inline JSON Schema passed to agy --json-schema, which constrains the answer to structured_output. Requires outputFormat: 'json'."),
-  effort: z.enum(["low", "medium", "high"]).optional().describe("agy --effort, only for models that accept it; tiered Gemini names encode effort in the name ('Gemini 3.8 Flash (High)') and agy rejects --effort for them."),
+  effort: z.enum(CLI.DEFAULTS.EFFORT_LEVELS).optional().describe("agy --effort. Needs an explicit bare model ID such as 'gemini-4-neon': a tiered ID, including the default, already encodes its effort and agy rejects --effort for it. Not every model has every level."),
   includeDirectories: z.union([z.string(), z.array(z.string())]).optional().describe("Additional directories to include in the Antigravity workspace. Comma-separated string or array maps to repeated --add-dir flags."),
   debug: z.boolean().default(false).describe("Unsupported legacy Gemini CLI option. Use agy logs for troubleshooting."),
   printTimeout: printTimeoutSchema.optional().describe(`agy --print-timeout duration, such as '5m', '90s', or '10m'. If omitted, agy uses its default. ${PRINT_TIMEOUT_CEILING_NOTE}`),
