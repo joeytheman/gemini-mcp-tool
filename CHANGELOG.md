@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Docs: diagrams no longer show "Syntax error in text" while they load. Also fixed the literal asterisks around "Claude" in the "How It Works" diagram and the broken zoom icon.
 - Updated `cross-spawn`, `vite`, `dompurify` and `semver` in the lockfile to patched versions; the full `npm audit` reports zero vulnerabilities again. Vitest now shares the docs toolchain's Vite 6 instead of installing its own Vite 8. Runtime dependency ranges are unchanged; new installs already resolve the patched `cross-spawn`.
 
 ## [2.5.0]

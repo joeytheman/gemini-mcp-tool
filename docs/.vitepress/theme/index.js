@@ -1,10 +1,13 @@
 import DefaultTheme from 'vitepress/theme'
+import mermaid from 'mermaid'
 import Layout from './Layout.vue'
 import FundingLayout from './FundingLayout.vue'
 import DiagramModal from '../components/DiagramModal.vue'
 import CodeBlock from '../components/CodeBlock.vue'
 import ClientGrid from '../components/ClientGrid.vue'
 import './custom.css'
+
+mermaid.initialize({ startOnLoad: false })
 
 export default {
   extends: DefaultTheme,

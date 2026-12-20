@@ -12,9 +12,9 @@
       <div class="zoom-hint">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/>
-          <path d="21 21l-4.35-4.35"/>
-          <path d="15 11h-8"/>
-          <path d="11 15v-8"/>
+          <path d="M21 21l-4.35-4.35"/>
+          <path d="M15 11h-8"/>
+          <path d="M11 15v-8"/>
         </svg>
         <span>Click to enlarge</span>
       </div>
