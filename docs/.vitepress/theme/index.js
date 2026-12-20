@@ -7,9 +7,6 @@ import CodeBlock from '../components/CodeBlock.vue'
 import ClientGrid from '../components/ClientGrid.vue'
 import './custom.css'
 
-// Stop Mermaid's own window-load render, which draws "Syntax error in text" in the
-// docs plugin's still-empty placeholders. The plugin also sets this, but only after
-// mount, which can be too late, so it has to happen here at import time.
 mermaid.initialize({ startOnLoad: false })
 
 export default {
