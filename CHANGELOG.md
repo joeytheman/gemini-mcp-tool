@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Updated `cross-spawn`, `vite`, `dompurify` and `semver` in the lockfile to patched versions; the full `npm audit` reports zero vulnerabilities again. Vitest now shares the docs toolchain's Vite 6 instead of installing its own Vite 8. Runtime dependency ranges are unchanged; new installs already resolve the patched `cross-spawn`.
 
 ## [2.5.0]
 - Fixed all four Gemini tools failing when no `model` is passed. Google removed `Gemini 3.8 Flash` from non-Enterprise Antigravity plans, which broke `live-pass` and `screen-review`, and renamed the `Gemini 4 Carbon` labels, which broke `ask-gemini` and `brainstorm`.
