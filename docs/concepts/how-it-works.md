@@ -26,7 +26,7 @@ config:
 flowchart LR
     subgraph main
         direction TB
-        A[You] --> |"ask gemini..."| B([**Claude**])
+        A[You] --> |"ask gemini..."| B(["`**Claude**`"])
         B -..-> |"invokes 'ask-gemini'"| C["Gemini-MCP-Tool"]
         C --> |"spawn!"| D[Antigravity CLI agy]
         D e1@-.-> |"response"| C
